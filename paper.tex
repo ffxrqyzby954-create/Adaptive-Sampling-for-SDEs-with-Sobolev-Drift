@@ -1,0 +1,168 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Adaptive sampling with Sobolev drift]{Adaptive Brownian sampling for equations with fractional Sobolev drift}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Adaptive strong approximation, fractional Sobolev regularity, Brownian bridge, stochastic flow, information-based complexity}
+\begin{document}
+\begin{abstract}
+A compactly supported drift in $W^{s,2}(\R)$, $0<s<1$, can force root mean square error at least $c n^{-(1+s)/2}/(\log(1+n))^p$ for every algorithm using at most $n$ Brownian point evaluations in expectation. The drift may be chosen for any fixed $p>1/2$. Queries can arrive in arbitrary time order. A uniform separation on unobserved Brownian bridges survives conditioning on the data because the future solution flow has a positive random lower slope.
+\end{abstract}
+\maketitle
+\section{The information constraint}
+Consider the strong solution
+\begin{equation}\label{eq}
+ X_t=x_0+\int_0^t\mu(X_r)\dd r+W_t,\qquad 0\le t\le1 ,
+\end{equation}
+driven by standard Brownian motion. An algorithm has an independent random seed and chooses times in $[0,1]$ successively, each measurable in the seed and the preceding observations of $W$. It stops at a stopping time $\nu$ for this discrete information and returns any measurable function $\widehat X$ of the stopped data. The times need not increase.
+
+\begin{theorem}\label{main}
+Fix $0<s<1$, $p>1/2$ and $x_0\in\R$. There are a compactly supported $s$-H\"older drift $\mu\in W^{s,2}(\R)$ with $\|\mu\|_\infty\le1$ and $c>0$ such that, for every integer $n\ge1$ and every algorithm with $\E\nu\le n$,
+\begin{equation}\label{rate}
+ \big(\E|X_1-\widehat X|^2\big)^{1/2}
+ \ge \frac{c}{n^{(1+s)/2}(\log(1+n))^p}.
+\end{equation}
+\end{theorem}
+
+Taking $p=1$ and $1/2<s<1$ gives the adaptive extension asked for after Theorem 2 of \cite{EMY}. It implies the lower bound with any additional polynomial loss $n^{-\eps}$, for the same drift. We use a lacunary series as in the approach to fixed information in \cite{scale}. The issue for adaptive observations is that the data may favor some Brownian increments over others, and may also bias the future path through which a local error propagates. We first obtain a pathwise separation independent of the starting phase. We then reveal the unobserved bridges in chronological order after conditioning on the entire sample.
+
+\section{An oscillation at every phase}
+Choose a large integer $b$ and $\chi\in C_c^\infty(\R)$ valued in $[0,1]$, equal to one on $[x_0-30,x_0+30]$. Put
+\[
+ a_j=b^{-js}j^{-p},\qquad \mu(x)=\chi(x)\sum_{j=1}^{\infty}a_j\cos(b^jx).
+\]
+Take $b$ large enough for $\sum a_j\le1$. For $b^{-j-1}<d\le b^{-j}$, $j\ge1$, the uncut series has oscillation over distances at most $d$ bounded by
+\[
+ d\sum_{k\le j}b^k a_k+2\sum_{k>j}a_k\le C b^{-js}j^{-p}.
+\]
+Indeed for $k\le j$ use $j/k\le1+j-k$ in the geometric sum. Multiplication by $\chi$ adds at most $C d$. Thus for $0<d\le1$ the modulus is bounded by $C d^s(1+|\log d|)^{-p}$. By compact support,
+\[
+ \int_0^1\|\mu(\cdot+d)-\mu\|_2^2\,\frac{\dd d}{d^{1+2s}}
+ \le C\int_0^1\frac{\dd d}{d(1+|\log d|)^{2p}}<\infty .
+\]
+The remaining integral at infinity is finite by square integrability. This proves the Sobolev and H\"older assertions.
+
+\begin{lemma}\label{tube}
+Set $h=b^{-2j}$. For all sufficiently large $j$, consider an interval of length $h$, starting at state $x$ with $|x-x_0|\le5$, and a fixed Brownian increment $\sqrt h\,v$, $|v|\le4$. There are two sets of standard bridges, each of probability at least $p_0>0$ uniformly in $j,x,v$, such that the solution endpoints on the first exceed those on the second by at least $d_j=h a_j/2$. Both sets give endpoints in $I=[x_0-11,x_0+11]$. The assertion applies to any solutions of the integral equation on these paths.
+\end{lemma}
+\begin{proof}
+Write the increment path as $\sqrt h(vr+B_r)$, $0\le r\le1$, where $B$ is a standard bridge. Choose $z_\pm\in[-\pi,\pi]$ measurably so that $\cos(b^jx+z_\pm)=\pm1$. Let $q_\pm$ equal $z_\pm$ on $[1/8,7/8]$, with linear connections to $0$ and $v$ at the endpoints. Take the tubes $\|B-(q_\pm-v\,\cdot)\|_\infty<1/10$. The centers have compact closure in the continuous pinned paths, by their common breakpoints and bounded values. Full support of a Brownian bridge and a finite cover by balls of radius $1/20$ give a common positive lower probability.
+
+On these tubes $|vr+B_r|\le5$ and the drift displaces the path by at most $h$. All relevant points lie where $\chi=1$. For the path without drift the $j$th cosine has signed time average at least $(3/4)\cos(1/10)-1/4>0.49$ in the indicated direction. The differences from all lower and higher frequencies, divided by $a_j$ in time average, cost at most
+\[
+ 10\sum_{\ell\ge1}(1+\ell)^p b^{-\ell(1-s)}
+ +2\sum_{\ell\ge1}b^{-\ell s}.
+\]
+Choose $b$ once so this is below $1/4$. Replacing each driftless path by the actual solution changes the drift integral by at most $C h^{1+s}$ by H\"older continuity. Relative to $ha_j$ this is $C j^p b^{-js}\to0$. The Brownian endpoints agree, proving the claim for $j\ge J$ with a fixed $J$.
+\end{proof}
+
+\section{A lower slope for all starting states}
+\begin{lemma}\label{flow}
+Equation \eqref{eq} has a unique strong solution and a version of its solution flow $\Phi_t(x)$ driven by common Brownian increments such that, almost surely,
+\[
+ \Phi_t(x')-\Phi_t(x)\ge R(x'-x),\qquad x<x'\text{ in }I,\quad 0\le t\le1 ,
+\]
+for some random $R>0$.
+\end{lemma}
+\begin{proof}
+Let
+\[
+ g(x)=\int_{x_0}^x\exp\left(-2\int_{x_0}^u\mu(v)\dd v\right)\dd u.
+\]
+It is $C^2$ with $0<c_g\le g'\le C_g$ since $\mu$ is integrable. The change $Y=g(X)$ reduces the equation to $\dd Y=\rho(Y)\dd W$ with $\rho=g'\circ g^{-1}$ and $\rho'=-2\mu\circ g^{-1}$ bounded and $s$-H\"older. Existence and uniqueness follow by the Lipschitz theorem and the inverse transformation.
+
+For $Y^y$ starting at $y$, the Burkholder--Davis--Gundy and Gronwall inequalities give $\E\sup_{t\le1}|Y^y_t-Y^z_t|^m\le C_m|y-z|^m$ for $m\ge2$. On $g(I)^2$ define
+\[
+ A_t^{y,z}=\int_0^1\rho'((1-u)Y_t^y+uY_t^z)\dd u,\qquad
+ L_t^{y,z}=\int_0^t A_r^{y,z}\dd W_r-\tfrac12\int_0^t(A_r^{y,z})^2\dd r .
+\]
+By boundedness and H\"older continuity, applying the martingale inequality again gives
+\[
+ \E\sup_{t\le1}|L_t^{y,z}-L_t^{y',z'}|^m
+ \le C_m(|y-y'|+|z-z'|)^{sm}.
+\]
+Choose $sm>2$. Kolmogorov continuity in the starting parameters, with values in $C[0,1]$, gives continuous versions of $Y$ and $L$ including the diagonal. For each pair the difference solves a linear equation, hence
+$Y_t^z-Y_t^y=(z-y)\exp L_t^{y,z}$. First taking a countable dense set and then continuity makes this simultaneous. Thus we may use $R=(c_g/C_g)\exp(\min L)$, with the minimum over $g(I)^2\times[0,1]$. The flow is measurable in the driving increments by construction from countably many starting points. Strong uniqueness and continuity allow restarting at a random current state independent of the future increments.
+\end{proof}
+
+\section{Conditioning on a stopped sample}
+\begin{proof}[Proof of Theorem \ref{main}]
+Take the least $j\ge J$ for which $M=b^{2j}\ge4n$. Give the algorithm all grid values at $t_i=i/M$, $0\le i\le M$, for free. Its original rule can ignore them. Let $\mathcal G$ contain the grid, seed, and entire stopped transcript, with no other information.
+
+Conditionally on $\mathcal G$, the path pieces between successive distinct observed times in sorted order are independent bridges with the observed endpoints. Indeed this is true initially given the grid and seed. At each stage the next query time is known given the present information. Conditioning on the value splits just the containing bridge into two independent bridges by Gaussian conditioning. A repeated query changes nothing. The bridge kernels depend measurably on endpoints and lengths by linear interpolation and Brownian scaling. This proves the assertion for deterministic query counts, and restriction to the measurable events $\{\nu=k\}$ proves it at stopping since $\nu<\infty$ almost surely.
+
+Set $\mathcal H_i=\mathcal G\vee\sigma(W_r:r\le t_i)$ and $M_i=\E[X_1\mid\mathcal H_i]$. Orthogonality and measurability of the output yield
+\begin{equation}\label{sum}
+ \E|X_1-\widehat X|^2\ge\E\Var(X_1\mid\mathcal G)
+ =\sum_{i=0}^{M-1}\E\Var(M_{i+1}\mid\mathcal H_i).
+\end{equation}
+Here $M_M=X_1$ and $M_0=\E[X_1\mid\mathcal G]$. Outputs with infinite error need no argument.
+
+Let $D_i\in\mathcal G$ be the event that no query lies inside $(t_i,t_{i+1})$, $|W_{t_i}|\le4$ and $|W_{t_{i+1}}-W_{t_i}|\le4\sqrt h$, where $h=1/M$. On $D_i$, $|X_{t_i}-x_0|\le5$ and, conditionally on $\mathcal H_i$, the current normalized bridge is standard and independent of the future increments after $t_{i+1}$. Fix $r_0>0$ so that $\Pp(R<r_0)\le1/8$ in Lemma \ref{flow}. Let $C_i$ denote the event that the flow from $t_{i+1}$ to 1 has lower slope at least $r_0$ throughout $I$. By stationarity of Brownian increments $\Pp(C_i^c)\le1/8$. Write $q_i=\Pp(C_i\mid\mathcal H_i)$.
+
+Given $\mathcal H_i$ on $D_i$, revealing the bridge gives $M_{i+1}$ by averaging the future flow at the resulting endpoint against the same conditional law of future increments for almost every bridge. The flow equality holds under disintegration since it holds almost surely before conditioning. Compare two bridges in opposite tubes of Lemma \ref{tube}, using common future increments. On $C_i$ the terminal separation is at least $r_0d_j$ and elsewhere it is nonnegative almost surely by Lemma \ref{flow}. Thus the two conditional averages differ by at least $q_i r_0d_j$. Taking independent conditional copies of the bridge in the variance identity gives
+\[
+ \Var(M_{i+1}\mid\mathcal H_i)\ge
+ \ind_{D_i} p_0^2 r_0^2 d_j^2 q_i^2 .
+\]
+The conditional probability $q_i$ accounts for any bias in the future caused by sampling.
+
+At most $\nu$ grid intervals contain a query in their interior. Chebyshev's inequality for the two endpoint tests gives $\sum_i\Pp(D_i)\ge(1-2/16)M-n\ge5M/8$. Consequently
+\[
+ \sum_i\E[\ind_{D_i}q_i]=\sum_i\Pp(D_i\cap C_i)\ge M/2,\qquad
+ \sum_i\E[\ind_{D_i}q_i^2]\ge M/4
+\]
+by Cauchy--Schwarz. Inserting these bounds in \eqref{sum} gives a squared error of at least
+$p_0^2r_0^2 M h^2 a_j^2/16=c' M^{-1-s}j^{-2p}$.
+Since $M\le\max(b^{2J},4b^2n)$ and $j\le C\log(1+n)$, this proves \eqref{rate}.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{EMY} S.~Ellinger, T.~M\"uller-Gronbach and L.~Yaroslavtseva, \emph{On optimal error rates for strong approximation of SDEs with a drift coefficient of fractional Sobolev regularity}, \href{https://arxiv.org/abs/2402.13732v2}{arXiv:2402.13732v2}.
+\bibitem{scale} S.~Ellinger, T.~M\"uller-Gronbach and L.~Yaroslavtseva, \emph{Sharp lower error bounds for strong approximation of SDEs with a drift coefficient of H\"older or Sobolev regularity using a Weierstra\ss{} scale}, \href{https://arxiv.org/abs/2504.20728v2}{arXiv:2504.20728v2}.
+\end{thebibliography}
+\end{document}
